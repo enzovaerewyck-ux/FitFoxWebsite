@@ -12,6 +12,7 @@ import Image from "next/image";
 export function FloatingCta() {
   const [pastHero, setPastHero] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -25,13 +26,18 @@ export function FloatingCta() {
       : null;
     if (form && io) io.observe(form);
 
+    const onConsent = (e: Event) => setConsentOpen(Boolean((e as CustomEvent<boolean>).detail));
+    setConsentOpen(document.documentElement.dataset.consentOpen === "true");
+    window.addEventListener("ff-consent-visibility", onConsent);
+
     return () => {
+      window.removeEventListener("ff-consent-visibility", onConsent);
       window.removeEventListener("scroll", onScroll);
       io?.disconnect();
     };
   }, []);
 
-  const show = pastHero && !formVisible;
+  const show = pastHero && !formVisible && !consentOpen;
 
   const goToForm = (e: React.MouseEvent) => {
     e.preventDefault();

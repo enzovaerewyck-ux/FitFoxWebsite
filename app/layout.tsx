@@ -5,6 +5,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { brand, seo } from "@/config/brand";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { CookieConsent } from "@/components/consent/CookieConsent";
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
@@ -40,7 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <CookieConsent />
+        </MotionProvider>
       </body>
     </html>
   );

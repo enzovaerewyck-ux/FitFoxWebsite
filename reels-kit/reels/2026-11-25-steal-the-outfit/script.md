@@ -28,3 +28,12 @@ Cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3Jy2GTW2rrzwUgKXzNrH2lWCBId/fb
 - Prompts avoid the words museum/heist/thief (those gave IP blocks); the location is described as a "grand hall".
 - The TV image is a 16:9 extension of the final frame, with the original frame placed exactly in the middle.
 - Credits: ~162 (8 Seedance clips 48 s = 144 + ~18 images/extension). Blocked jobs were not charged.
+
+## v2 (app screens with text)
+Reel v2: https://d2ol7oe51mr4n9.cloudfront.net/user_3Jy2GTW2rrzwUgKXzNrH2lWCBId/1b8a20ed-776e-45b5-b5d4-e315851fff2b.mp4
+- At Enzo's request, the app now shows real text (the script's no-text rule is dropped for the app): header FitFox, "Recreate a look / Your inspiration" + button "Recreate this look" → "Matching your wardrobe – Finding your pieces…" with 4 named cards → "Your look – Gentleman Off-Duty", "4/4 from your own wardrobe", Inspiration vs Your version, button "Wear this look" + bookmark → "Saved to Outfits". No extra credits (edit only).
+
+## v3 (fast-paced, clean cinematic) — 42.7 s
+Reel v3: https://d2ol7oe51mr4n9.cloudfront.net/user_3Jy2GTW2rrzwUgKXzNrH2lWCBId/ecd52c8b-7b57-4a64-9380-410462bf76e1.mp4
+- Edit only, no effects: tight cuts on the action, 25 shots instead of 10. Heist 0.3–17.35 s · TV reveal + sofa (two closer crops) 17.35–24.15 · app (faster, 4.4 s) 24.15–28.55 · morning montage, one cut per item 28.55–33.75 · cookie 33.75–38.9 · end card 38.9–42.7.
+- No extra credits.

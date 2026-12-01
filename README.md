@@ -64,6 +64,23 @@ De kolom *Tags* zet iedereen meteen in de groep "early-access".
 Bij elke inschrijving wordt de toestemmingstekst mee opgeslagen (kolom *Consent*). Pas die aan in `config/brand.ts`
 (`waitlistConsent`) als je de tekst onder het formulier wijzigt, en vermeld de lijst in je privacyverklaring.
 
+## Meta Pixel (Meta Ads)
+
+De site heeft de Meta Pixel al ingebouwd. Hij laadt **pas nadat de bezoeker cookies accepteert** (GDPR): er verschijnt dan een kleine cookiebanner, en onderaan staat "Cookie settings" om de keuze te wijzigen.
+
+Wat wordt gemeten:
+- **PageView**: elk bezoek (na toestemming).
+- **Lead**: elke nieuwe inschrijving op de wachtlijst. Gebruik dit als conversiedoel in je advertenties.
+
+**Instellen**
+1. In Meta Events Manager: **Gegevensbronnen koppelen → Web → Meta Pixel**, geef hem een naam en kopieer de **Pixel-ID** (een getal).
+2. In Vercel → Project → **Settings → Environment Variables**: `NEXT_PUBLIC_META_PIXEL_ID` = die ID.
+3. (Aanbevolen) Conversions API, zodat inschrijvingen ook doorkomen als iemand een adblocker heeft: Events Manager → je pixel → **Instellingen → Conversions API → Toegangstoken genereren**. Zet dat token in Vercel als `META_CAPI_TOKEN`.
+4. **Redeploy** de site.
+5. Testen: Events Manager → **Testgebeurtenissen**. Voor de server-events kun je tijdelijk `META_TEST_EVENT_CODE` instellen met de code die Meta daar toont (en nadien weer verwijderen).
+
+Vermeld de Meta Pixel ook in je privacyverklaring.
+
 ## De merknaam wijzigen
 
 Alles staat in **`config/brand.ts`**: `name`, `foxName`, `tagline`, `description`, domein, socials en contactmail.

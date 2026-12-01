@@ -1,5 +1,6 @@
 import { brand } from "@/config/brand";
 import { Wordmark } from "@/components/navigation/Wordmark";
+import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 
 const links = [
   { label: "Instagram", href: brand.social.instagram, external: true },
@@ -30,6 +31,7 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <CookieSettingsLink className="text-ink/80 underline-offset-4 hover:text-fox-ink hover:underline" />
           </ul>
         </nav>
       </div>

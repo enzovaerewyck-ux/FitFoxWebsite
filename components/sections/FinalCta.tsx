@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Fox } from "@/components/fox/Fox";
 import { FoxBubble } from "@/components/fox/FoxBubble";
 import { brand } from "@/config/brand";
+import { hasConsent, metaCookies, newEventId, trackEvent } from "@/lib/metaPixel";
 
 type Status = "idle" | "sending" | "done" | "invalid" | "failed";
 
@@ -27,14 +28,23 @@ export function FinalCta() {
       setStatus("done");
       return;
     }
+    const eventId = newEventId();
     try {
       const res = await fetch(brand.waitlistEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: email.trim(), website: honey, consent: brand.waitlistConsent, source: "website" }),
+        body: JSON.stringify({
+          email: email.trim(),
+          website: honey,
+          consent: brand.waitlistConsent,
+          source: "website",
+          // Only shared with Meta when the visitor accepted marketing cookies.
+          meta: hasConsent() ? { eventId, ...metaCookies(), url: window.location.href } : undefined,
+        }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) throw new Error("Request failed");
+      if (!data.duplicate) trackEvent("Lead", { content_name: "Waitlist" }, eventId);
       setStatus("done");
     } catch {
       setStatus("failed");

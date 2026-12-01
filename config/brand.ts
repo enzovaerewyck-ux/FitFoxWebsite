@@ -14,7 +14,7 @@ export const brand = {
   launch: "January 2027",
   description:
     "A closet full of clothes and nothing to wear? FitFox gets to know the clothes you already own and shows you new outfits, looks you can recreate, and how they look on you. Launching January 2027.",
-  url: "https://fit-fox-website.vercel.app", // TODO: replace when a custom domain is connected
+  url: "https://site.fitfox-app.com",
   social: {
     instagram: "https://instagram.com/", // TODO: add real handle
     tiktok: "https://tiktok.com/", // TODO: add real handle
