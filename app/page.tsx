@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/navigation/Navbar";
 import { Hero } from "@/components/hero/Hero";
-import { Occasions } from "@/components/sections/Occasions";
 import { Problem } from "@/components/sections/Problem";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Features } from "@/components/sections/Features";
@@ -17,7 +16,6 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <Occasions />
         <Problem />
         <HowItWorks />
         <Features />

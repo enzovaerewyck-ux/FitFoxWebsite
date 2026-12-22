@@ -5,8 +5,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { brand } from "@/config/brand";
 import { ctaHref, ctaLabel } from "@/config/navigation";
-import { Phone } from "@/components/phone/Phone";
-import { DailyLookScreen } from "@/components/phone/screens";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -25,26 +23,12 @@ function Line({ children, delay }: { children: React.ReactNode; delay: number })
   );
 }
 
-/** Garment cut-outs orbiting the phone, with parallax on scroll. */
-const orbit = [
-  { src: "coat-camel", cls: "left-[-34%] top-[10%] w-[44%] rotate-[-8deg]", depth: -60 },
-  { src: "loafers-black", cls: "right-[-30%] bottom-[16%] w-[38%] rotate-[10deg]", depth: -110 },
-  { src: "knit-cream", cls: "right-[-36%] top-[4%] w-[42%] rotate-[7deg]", depth: -30 },
-  { src: "trousers-charcoal", cls: "left-[-30%] bottom-[6%] w-[34%] rotate-[-4deg]", depth: -90 },
-];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const k = reduce ? 0 : 1;
-  const ys = [
-    useTransform(scrollYProgress, [0, 1], [0, orbit[0].depth * k]),
-    useTransform(scrollYProgress, [0, 1], [0, orbit[1].depth * k]),
-    useTransform(scrollYProgress, [0, 1], [0, orbit[2].depth * k]),
-    useTransform(scrollYProgress, [0, 1], [0, orbit[3].depth * k]),
-  ];
+  const phoneY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 70]);
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="relative overflow-hidden pt-[104px] sm:pt-[128px]">
@@ -115,43 +99,33 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* Phone + orbiting wardrobe */}
+        {/* Overflowing wardrobe with the foxes */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.35, ease }}
-          className="relative mx-auto w-[min(64vw,300px)] lg:w-[320px]"
+          initial={{ opacity: 0, y: 40, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.3, ease }}
+          className="relative mx-auto w-full max-w-[min(88vw,540px)]"
         >
-          <motion.div style={{ y: phoneY }} className="relative z-10">
-            <Phone label="The FitFox Daily Look screen: today's outfit picked from your own wardrobe, with the weather and laundry taken into account">
-              <DailyLookScreen />
-            </Phone>
+          <div aria-hidden className="absolute inset-[10%] rounded-full bg-fox/20 blur-[70px]" />
+          <motion.div style={{ y: phoneY }} className="relative aspect-[920/1016]">
+            <div className={reduce ? "h-full w-full" : "h-full w-full animate-float"}>
+              <Image
+                src="/brand/wardrobe-foxes.webp"
+                alt="An overflowing wardrobe with clothes piled on the floor, and five foxes peeking out and waving"
+                fill
+                priority
+                sizes="(min-width: 1024px) 540px, 88vw"
+                className="object-contain drop-shadow-[0_30px_40px_rgb(60_40_20/0.18)]"
+              />
+            </div>
           </motion.div>
-          {orbit.map((o, i) => (
-            <motion.div
-              key={o.src}
-              style={{ y: ys[i] }}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.8 + i * 0.12, ease }}
-              className={`absolute ${o.cls} ${i % 2 ? "z-20" : "z-0"}`}
-              aria-hidden
-            >
-              <div className={reduce ? "" : "animate-float"} style={{ animationDelay: `${i * 0.9}s` }}>
-                <div className="relative aspect-square drop-shadow-[0_18px_22px_rgb(60_40_20/0.25)]">
-                  <Image src={`/photos/cutout/${o.src}.webp`} alt="" fill sizes="160px" className="object-contain" priority={i < 2} />
-                </div>
-              </div>
-            </motion.div>
-          ))}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 1.4, ease }}
-            className="absolute -left-[22%] top-[52%] z-30 hidden rounded-2xl border border-line bg-paper/95 px-4 py-3 shadow-[var(--shadow-float)] backdrop-blur sm:block"
+            transition={{ duration: 0.8, delay: 1.3, ease }}
+            className="absolute bottom-[8%] left-0 z-10 hidden rounded-2xl rounded-bl-md border border-line bg-paper/95 px-4 py-3 shadow-[var(--shadow-float)] backdrop-blur sm:block lg:-left-[6%]"
           >
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-fox-ink">Built from</p>
-            <p className="font-display text-lg leading-tight">your own closet</p>
+            <p className="font-display text-lg italic leading-tight">&ldquo;Nothing to wear. Sure.&rdquo;</p>
           </motion.div>
         </motion.div>
       </div>

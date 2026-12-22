@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { PhoneShowcase } from "@/components/hero/PhoneShowcase";
 import { Reveal } from "@/components/ui/Reveal";
 
 const moments = [
@@ -15,10 +14,6 @@ const moments = [
 
 export function Problem() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60]);
-  const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-2, 2]);
 
   return (
     <section ref={ref} aria-labelledby="problem-title" className="section-y relative overflow-hidden">
@@ -45,20 +40,9 @@ export function Problem() {
           </ol>
         </div>
 
-        <Reveal className="relative mx-auto w-full max-w-[520px]">
-          <div className="relative aspect-[920/1016]">
-            <div aria-hidden className="absolute inset-[8%] rounded-full bg-fox/15 blur-[70px]" />
-            <motion.div style={{ y, rotate }} className="relative h-full w-full">
-              <Image
-                src="/brand/wardrobe-foxes.webp"
-                alt="An overflowing wardrobe with clothes piled on the floor, and five foxes peeking out and waving"
-                fill
-                sizes="(min-width: 1024px) 520px, 90vw"
-                className="object-contain"
-              />
-            </motion.div>
-          </div>
-        </Reveal>
+        <div className="relative py-6 lg:py-0">
+          <PhoneShowcase />
+        </div>
       </div>
 
       <Reveal className="container-brand mt-20 sm:mt-28">

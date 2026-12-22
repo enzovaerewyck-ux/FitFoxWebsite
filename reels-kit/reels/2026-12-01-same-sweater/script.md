@@ -28,3 +28,8 @@ Cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3Jy2GTW2rrzwUgKXzNrH2lWCBId/42
 - The sofa reaction (she looks over his shoulder) was blocked by IP detection 4×; left out — the app scene goes straight into the montage.
 - The hook was split: close-up of the paws (no faces) + separate pull-back, because the combined shot was blocked.
 - Credits: 165 (7 clips 45 s = 135 + ~30 for images; blocked jobs not charged). Balance after: 1087.7.
+
+## v2 — 44.15 s
+Reel v2: https://d2ol7oe51mr4n9.cloudfront.net/user_3Jy2GTW2rrzwUgKXzNrH2lWCBId/6418baf9-99dc-4b19-ab07-40b0cf4c75ce.mp4
+- Mirror scene cut to 2.05 s: only him at the mirror (approving nod). The part where she suddenly appears in the reflection (and the collar moment) is gone. She is next seen at the party.
+- Edit only, no extra credits.
