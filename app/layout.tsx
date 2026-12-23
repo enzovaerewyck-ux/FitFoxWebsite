@@ -6,6 +6,7 @@ import "./globals.css";
 import { brand, seo } from "@/config/brand";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { CookieConsent } from "@/components/consent/CookieConsent";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <CookieConsent />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
